@@ -1,6 +1,6 @@
 import React from "react";
 import { useEffect, useMemo, useState } from 'react'
-import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowDownWideNarrow, ArrowLeft, ArrowRight, CalendarCheck, CalendarDays, Check,
   CheckCircle2, Clock3, CloudSun, Compass, Droplets, Edit3, FilterX, Info,
@@ -444,8 +444,8 @@ const blankForm = { judul: '', kategori: 'Workshop', tanggal: '', waktu: '', lok
 
 function Manage({ events, onAdd, onUpdate, onDelete }) {
   const navigate = useNavigate()
-  const query = new URLSearchParams(window.location.search)
-  const editId = query.get('edit')
+  const [searchParams] = useSearchParams()
+  const editId = searchParams.get('edit')
   const editing = events.find(e => e.id === editId)
   const [form, setForm] = useState(blankForm)
   const [errors, setErrors] = useState({})
