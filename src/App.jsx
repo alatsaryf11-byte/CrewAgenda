@@ -149,16 +149,12 @@ function Dashboard({ events }) {
 
   return <>
     <PageHeading
-  eyebrow="COMMUNITY OVERVIEW"
-  title="Agenda komunitas."
-  description="Pantau kegiatan, lihat agenda terdekat, dan pastikan tidak ada momen komunitas yang terlewat."
-  action={
-    <Link to="/manage" className="btn-primary hidden md:inline-flex">
-      <Plus size={17} />
-      Tambah kegiatan
-    </Link>
-  }
-/>
+      eyebrow="COMMUNITY OVERVIEW"
+      title="Agenda komunitas."
+      description="Pantau kegiatan, lihat agenda terdekat, dan pastikan tidak ada momen komunitas yang terlewat."
+      action={<Link to="/manage" className="btn-primary hidden md:inline-flex"><Plus size={17} />Tambah kegiatan</Link>
+    }
+    />
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <StatCard index={0} icon={<CalendarDays size={19} />} label="Total Kegiatan" value={total} note="Seluruh agenda yang tercatat" tone="brand" />
       <StatCard index={1} icon={<Clock3 size={19} />} label="Agenda Akan Datang" value={upcoming} note="Agenda yang belum berlangsung" tone="sky" />
