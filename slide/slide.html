@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrewAgenda — Pitch Deck & Walkthrough</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0b1220;
+      --ink-soft: #1e293b;
+      --muted: #64748b;
+      --muted-2: #94a3b8;
+      --line: #e6eaf2;
+      --line-soft: #f1f5f9;
+      --surface: #ffffff;
+      --canvas: #f6f7fb;
+      --brand: #4f46e5;
+      --brand-2: #6366f1;
+      --brand-3: #8b5cf6;
+      --brand-soft: #eef2ff;
+      --brand-ink: #3730a3;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-line: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-line: #fde68a;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-line: #fecdd3;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .reveal {
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .reveal .slides { text-align: left; }
+
+    .reveal .slides > section {
+      height: 720px !important;
+      top: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-sizing: border-box;
+      overflow: hidden;
+      background: var(--canvas);
+      background-image:
+        radial-gradient(900px 420px at 8% -6%, rgba(99, 102, 241, .13), transparent 62%),
+        radial-gradient(760px 380px at 98% 2%, rgba(139, 92, 246, .10), transparent 60%);
+      background-repeat: no-repeat;
+    }
+
+    .slide-pad {
+      height: 100%;
+      box-sizing: border-box;
+      padding: 44px 64px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Top bar ---- */
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      flex-shrink: 0;
+    }
+    .slide-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(140deg, var(--brand-2), var(--brand-3));
+      color: #fff;
+      display: grid; place-items: center;
+      font-size: 13px;
+      box-shadow: 0 8px 16px -6px rgba(99,102,241,.7);
+    }
+    .timing {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .timing .dot { color: var(--brand); margin-right: 5px; }
+
+    .slide-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .slide-sub {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0 0 26px;
+      line-height: 1.6;
+      max-width: 62rem;
+    }
+
+    /* ================= SLIDE 1: COVER ================= */
+    .cover-wrap {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 40px;
+      height: 100%;
+      align-items: center;
+      padding: 56px 72px;
+      box-sizing: border-box;
+    }
+    .cover-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid rgba(99,102,241,.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .cover-title {
+      font-size: 82px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: .95;
+      margin: 22px 0 0;
+      background: linear-gradient(110deg, #1e1b4b, #4f46e5 55%, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .cover-sub {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin: 18px 0 0;
+      letter-spacing: -0.02em;
+    }
+    .cover-lead {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 14px 0 0;
+      max-width: 34rem;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 26px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 3px; }
+    .meta-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+    }
+    .meta-value { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .cover-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-soft);
+    }
+    .pill.indigo { background: var(--brand-soft); border-color: rgba(99,102,241,.3); color: var(--brand-ink); }
+    .pill.green  { background: var(--green-soft); border-color: var(--green-line); color: var(--green); }
+
+    .cover-art {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover-art-card {
+      width: 100%;
+      max-width: 330px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 30px 60px -30px rgba(79, 70, 229, .45);
+      transform: rotate(2deg);
+    }
+    .cover-art-card .mini-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 14px; color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .mini-brand-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(140deg, var(--brand-2), var(--brand-3));
+      display: grid; place-items: center; color: #fff; font-size: 15px;
+    }
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mini-stat {
+      background: var(--line-soft);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .mini-stat b { display: block; font-size: 18px; font-weight: 800; color: var(--ink); }
+    .mini-stat small { font-size: 8.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .mini-chart {
+      margin-top: 12px;
+      height: 70px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 10px;
+      background: var(--line-soft);
+      border-radius: 10px;
+    }
+    .mini-bar { flex: 1; border-radius: 4px 4px 0 0; }
+    .mini-weather {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(150deg, #1e1b4b, #4338ca);
+      color: #fff;
+    }
+    .mini-weather small { font-size: 9px; font-weight: 700; opacity: .7; letter-spacing: .1em; text-transform: uppercase; }
+    .mini-weather b { display: block; font-size: 24px; font-weight: 800; margin-top: 2px; }
+    .mini-weather span { font-size: 10px; opacity: .8; }
+
+    /* ================= SLIDE 2: DEMO ================= */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+    .demo-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .demo-card-head {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 800; color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .demo-ico {
+      width: 28px; height: 28px; border-radius: 8px;
+      display: grid; place-items: center; font-size: 14px;
+      background: var(--brand-soft); color: var(--brand);
+      flex-shrink: 0;
+    }
+    .demo-ico.green { background: var(--green-soft); color: var(--green); }
+    .demo-ico.amber { background: var(--amber-soft); color: var(--amber); }
+    .demo-ico.rose  { background: var(--rose-soft);  color: var(--rose); }
+    .demo-desc { font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+    .demo-mock { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .mock-chip {
+      font-size: 9.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px;
+      background: var(--line-soft); color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .mock-chip.active { background: linear-gradient(120deg, var(--brand), var(--brand-3)); color: #fff; border-color: transparent; }
+    .mock-search {
+      display: flex; align-items: center; gap: 6px;
+      height: 26px; padding: 0 9px;
+      border: 1px solid var(--line); border-radius: 8px;
+      font-size: 10px; color: var(--muted-2);
+      background: #fff;
+      flex: 1;
+    }
+    .mock-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 8px; border-radius: 8px; background: var(--line-soft);
+      font-size: 10px; color: var(--muted);
+    }
+    .mock-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--brand); flex-shrink: 0; }
+    .mock-dot.green { background: var(--green); }
+    .mock-dot.amber { background: var(--amber); }
+    .mock-dot.rose  { background: var(--rose); }
+
+    .honest-note {
+      margin-top: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #92400e;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .honest-note b { font-weight: 800; }
+
+    /* ================= SLIDE 3: VIBE CODING ================= */
+    .vc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+    }
+    .vc-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .vc-panel h3 {
+      font-size: 13px; font-weight: 800; color: var(--ink);
+      margin: 0; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .stack-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11.5px; font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--line-soft);
+      color: var(--ink-soft);
+    }
+    .stack-pill .sd { width: 7px; height: 7px; border-radius: 999px; background: var(--brand); }
+    .stack-pill.g .sd { background: var(--green); }
+    .stack-pill.a .sd { background: var(--amber); }
+    .stack-pill.r .sd { background: var(--rose); }
+
+    .tools-row { display: flex; gap: 8px; margin-top: 4px; }
+    .tool-badge {
+      flex: 1;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(140deg, #1e1b4b, #4338ca);
+      color: #fff;
+      font-size: 12px; font-weight: 800;
+    }
+    .tool-badge small { display: block; font-size: 9px; font-weight: 700; opacity: .75; letter-spacing: .1em; text-transform: uppercase; }
+
+    .code-block {
+      background: #0b1220;
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      line-height: 1.7;
+      overflow: hidden;
+      flex: 1;
+    }
+    .code-block .c { color: #64748b; }
+    .code-block .k { color: #c084fc; }
+    .code-block .s { color: #86efac; }
+    .code-block .f { color: #7dd3fc; }
+    .code-block .n { color: #fbbf24; }
+
+    .prompt-label {
+      font-size: 10px; font-weight: 800;
+      color: var(--muted-2);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: -4px;
+    }
+
+    /* ================= SLIDE 4: DEBUGGING ================= */
+    .dbg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+    .dbg-card {
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .dbg-bug {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-line);
+    }
+    .dbg-fix {
+      background: var(--green-soft);
+      border: 1px solid var(--green-line);
+    }
+    .dbg-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      width: fit-content;
+      font-size: 10px; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .dbg-bug .dbg-tag { background: #fff; color: var(--rose); }
+    .dbg-fix .dbg-tag { background: #fff; color: var(--green); }
+    .dbg-heading {
+      font-size: 16px; font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 2px 0 0;
+    }
+    .dbg-bug .dbg-heading { color: #9f1239; }
+    .dbg-fix .dbg-heading { color: #065f46; }
+    .dbg-text {
+      font-size: 12px; line-height: 1.65;
+      color: var(--ink-soft);
+    }
+    .dbg-bug .dbg-text { color: #7f1d1d; }
+    .dbg-fix .dbg-text { color: #064e3b; }
+    .dbg-code {
+      background: #0b1220;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.65;
+      margin-top: auto;
+    }
+    .dbg-code .k { color: #c084fc; }
+    .dbg-code .s { color: #86efac; }
+    .dbg-code .c { color: #64748b; }
+    .dbg-code .f { color: #7dd3fc; }
+
+    .takeaway {
+      margin-top: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .takeaway b { color: var(--brand-ink); font-weight: 800; }
+
+    /* ================= SLIDE 5: PENUTUP ================= */
+    .end-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+    .end-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .end-panel h3 {
+      font-size: 12.5px; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted-2);
+      margin: 0;
+    }
+    .end-list { display: flex; flex-direction: column; gap: 10px; }
+    .end-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 12.5px; line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .end-num {
+      width: 22px; height: 22px; border-radius: 999px;
+      background: var(--brand-soft); color: var(--brand-ink);
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 800;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .end-item.green .end-num { background: var(--green-soft); color: var(--green); }
+    .end-item.amber .end-num { background: var(--amber-soft); color: var(--amber); }
+
+    .link-row {
+      display: flex; gap: 10px; margin-top: 16px;
+      flex-shrink: 0;
+    }
+    .link-box {
+      flex: 1;
+      display: flex; align-items: center; gap: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 12px; font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .link-box .lk {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--brand-soft); color: var(--brand);
+      display: grid; place-items: center; font-size: 14px;
+      flex-shrink: 0;
+    }
+    .link-box small { display: block; font-size: 9.5px; font-weight: 700; color: var(--muted-2); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1px; }
+
+    .closing {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(120deg, #1e1b4b, #4f46e5 55%, #8b5cf6);
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .closing b { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .closing span { font-size: 11.5px; opacity: .8; display: block; margin-top: 2px; }
+    .closing .rocket { font-size: 26px; }
+
+    /* Reveal UI tweaks */
+    .reveal .controls { color: var(--brand); }
+    .reveal .progress { color: var(--brand); height: 3px; }
+    .reveal .slide-number {
+      background: transparent;
+      color: var(--muted-2);
+      font-size: 11px;
+      font-weight: 700;
+      right: 16px; bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ================= SLIDE 1: COVER & HOOK ================= -->
+      <section>
+        <div class="cover-wrap">
+          <div>
+            <span class="cover-eyebrow">✦ Tugas Akhir · Vibe Coding</span>
+            <h1 class="cover-title">CrewAgenda</h1>
+            <p class="cover-sub">Agenda komunitas dalam satu tempat.</p>
+            <p class="cover-lead">
+              Pantau, kelola, dan temukan agenda komunitas — lengkap dengan cuaca lokasi acara —
+              tanpa ada momen yang terlewat.
+            </p>
+            <div class="cover-meta">
+              <div class="meta-item">
+                <span class="meta-label">Nama</span>
+                <span class="meta-value">[Nama Siswa]</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">NIS</span>
+                <span class="meta-value">[NIS]</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Kelas</span>
+                <span class="meta-value">[Kelas]</span>
+              </div>
+            </div>
+            <div class="cover-badges">
+              <span class="pill indigo">⚛ React 18 + Vite</span>
+              <span class="pill">🎨 Tailwind CSS</span>
+              <span class="pill green">🌤 Open-Meteo API</span>
+              <span class="pill">📊 Chart.js</span>
+            </div>
+          </div>
+
+          <div class="cover-art">
+            <div class="cover-art-card">
+              <div class="mini-brand">
+                <span class="mini-brand-mark">📅</span> CrewAgenda
+              </div>
+              <div class="mini-stats">
+                <div class="mini-stat"><b>6</b><small>Total</small></div>
+                <div class="mini-stat"><b>5</b><small>Akan Datang</small></div>
+                <div class="mini-stat"><b>1</b><small>Selesai</small></div>
+              </div>
+              <div class="mini-chart">
+                <div class="mini-bar" style="height: 60%; background: #2563eb;"></div>
+                <div class="mini-bar" style="height: 40%; background: #7c3aed;"></div>
+                <div class="mini-bar" style="height: 30%; background: #059669;"></div>
+                <div class="mini-bar" style="height: 50%; background: #ea580c;"></div>
+              </div>
+              <div class="mini-weather">
+                <small>Live weather · Surakarta</small>
+                <b>29°</b>
+                <span>💨 8 km/jam · 💧 72%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          [0:00–0:30] Halo, saya [Nama] dari kelas [Kelas]. Proyek saya CrewAgenda —
+          aplikasi web untuk mencatat, mencari, dan memantau agenda komunitas dalam satu tempat.
+          Solusinya sederhana: semua jadwal kegiatan, status, dan cuaca lokasi acara ada di satu dashboard,
+          jadi tidak ada momen komunitas yang terlewat.
+        </aside>
+      </section>
+
+      <!-- ================= SLIDE 2: DEMO FITUR UTAMA ================= -->
+      <section>
+        <div class="slide-pad">
+          <div class="slide-top">
+            <span class="slide-step"><span class="step-num">2</span> Demo Fitur Utama ★</span>
+            <span class="timing"><span class="dot">⏱</span>0:30 – 2:30</span>
+          </div>
+          <h2 class="slide-title">Demo Fitur Utama</h2>
+          <p class="slide-sub">Alur utama: Dashboard → Explore → Detail → Kelola.</p>
+
+          <div class="demo-grid">
+            <div class="demo-card">
+              <div class="demo-card-head"><span class="demo-ico">📊</span>Dashboard</div>
+              <p class="demo-desc">
+                Tiga kartu statistik (total, akan datang, selesai), grafik batang per kategori,
+                kartu cuaca live Open-Meteo, dan agenda berikutnya dengan countdown.
+              </p>
+              <div class="demo-mock">
+                <span class="mock-chip active">Total 6</span>
+                <span class="mock-chip">Akan Datang 5</span>
+                <span class="mock-chip">Selesai 1</span>
+                <span class="mock-chip">Cuaca 29°</span>
+              </div>
+            </div>
+
+            <div class="demo-card">
+              <div class="demo-card-head"><span class="demo-ico amber">🔍</span>Explore</div>
+              <p class="demo-desc">
+                Cari judul/lokasi, filter kategori dengan chip, filter status, dan urutkan agenda terdekat.
+                Agenda terdekat muncul di atas dengan badge “Paling dekat”.
+              </p>
+              <div class="demo-mock">
+                <span class="mock-search">🔍 Cari judul kegiatan atau lokasi...</span>
+              </div>
+              <div class="demo-mock">
+                <span class="mock-chip active">Semua 6</span>
+                <span class="mock-chip">Workshop 2</span>
+                <span class="mock-chip">Meetup 2</span>
+                <span class="mock-chip">Olahraga 1</span>
+              </div>
+            </div>
+
+            <div class="demo-card">
+              <div class="demo-card-head"><span class="demo-ico green">📅</span>Detail Kegiatan</div>
+              <p class="demo-desc">
+                Banner kategori, tanggal/waktu/lokasi/kategori, deskripsi, badge countdown,
+                dan tombol edit langsung ke form.
+              </p>
+              <div class="demo-mock">
+                <div class="mock-row" style="flex:1">
+                  <span class="mock-dot"></span>
+                  <span><b>18 Des 2026</b> · 19:00 WIB · Surakarta</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-card">
+              <div class="demo-card-head"><span class="demo-ico rose">✏️</span>Kelola Kegiatan</div>
+              <p class="demo-desc">
+                Form tambah/edit dengan validasi input, daftar semua kegiatan, hapus dengan konfirmasi.
+                Semua data tersimpan otomatis di localStorage.
+              </p>
+              <div class="demo-mock">
+                <span class="mock-chip">Judul ✓</span>
+                <span class="mock-chip">Tanggal ✓</span>
+                <span class="mock-chip">Lokasi ✓</span>
+                <span class="mock-chip">Waktu ✓</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="honest-note">
+            <span>⚠</span>
+            <span><b>Jujur soal fitur yang belum selesai:</b> belum ada autentikasi/multi-user,
+            data hanya tersimpan lokal di browser (localStorage), belum ada notifikasi pengingat.</span>
+          </div>
+        </div>
+
+        <aside class="notes">
+          [0:30–2:30] Langsung ke demo. Ada empat fitur utama.
+          Pertama, Dashboard: tiga kartu statistik total kegiatan, agenda akan datang, dan kegiatan selesai;
+          grafik batang per kategori; kartu cuaca live dari Open-Meteo; dan agenda berikutnya dengan countdown.
+          Kedua, Explore: saya bisa cari judul atau lokasi, filter kategori dengan chip, filter status,
+          dan urutkan agenda terdekat — agenda yang paling dekat otomatis muncul di atas dengan badge “Paling dekat”.
+          Ketiga, halaman Detail: banner kategori, info lengkap tanggal, waktu, lokasi, deskripsi, dan tombol edit.
+          Keempat, Kelola: form tambah dan edit dengan validasi input, daftar semua kegiatan, dan hapus dengan konfirmasi.
+          Semua data tersimpan otomatis di localStorage.
+          Jujur, fitur yang belum selesai: belum ada autentikasi, data hanya lokal di browser,
+          dan belum ada notifikasi pengingat.
+        </aside>
+      </section>
+
+      <!-- ================= SLIDE 3: DAPUR VIBE CODING ================= -->
+      <section>
+        <div class="slide-pad">
+          <div class="slide-top">
+            <span class="slide-step"><span class="step-num">3</span> Dapur Vibe Coding</span>
+            <span class="timing"><span class="dot">⏱</span>2:30 – 3:15</span>
+          </div>
+          <h2 class="slide-title">Dapur Vibe Coding: Tools & Prompt</h2>
+          <p class="slide-sub">Tech stack yang dipakai dan satu prompt kunci yang membentuk arsitektur aplikasi.</p>
+
+          <div class="vc-grid">
+            <div class="vc-panel">
+              <h3>Tech Stack</h3>
+              <div class="stack-list">
+                <span class="stack-pill"><span class="sd"></span>React 18</span>
+                <span class="stack-pill"><span class="sd"></span>Vite</span>
+                <span class="stack-pill"><span class="sd"></span>React Router 6 (HashRouter)</span>
+                <span class="stack-pill"><span class="sd"></span>Tailwind CSS 3</span>
+                <span class="stack-pill g"><span class="sd"></span>Chart.js + react-chartjs-2</span>
+                <span class="stack-pill a"><span class="sd"></span>Lucide React</span>
+                <span class="stack-pill r"><span class="sd"></span>Open-Meteo API</span>
+                <span class="stack-pill g"><span class="sd"></span>useLocalStorage (custom hook)</span>
+              </div>
+
+              <h3 style="margin-top: 8px;">AI Tools</h3>
+              <div class="tools-row">
+                <div class="tool-badge">
+                  <span>⌘</span>
+                  <div><small>Editor</small>Cursor</div>
+                </div>
+                <div class="tool-badge">
+                  <span>✦</span>
+                  <div><small>Assistant</small>Gemini</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vc-panel">
+              <div class="prompt-label">1 Prompt Kunci</div>
+              <div class="code-block">
+<span class="c">// Prompt ke Cursor / Gemini</span>
+
+Buatkan custom hook <span class="f">useLocalStorage</span> di React yang:
+
+<span class="n">1.</span> Aman terhadap error parsing JSON
+<span class="n">2.</span> Menyimpan otomatis saat state berubah
+<span class="n">3.</span> Menerima <span class="k">initialValue</span> sebagai fallback
+<span class="n">4.</span> Memberi fallback saat localStorage
+   tidak tersedia (SSR / private mode)
+
+<span class="c">// Hasil: hooks.js</span>
+<span class="k">export function</span> <span class="f">useLocalStorage</span>(key, initialValue) {
+  <span class="k">const</span> [value, setValue] = <span class="f">useState</span>(() => {
+    <span class="k">try</span> {
+      <span class="k">const</span> stored = window.localStorage.<span class="f">getItem</span>(key)
+      <span class="k">return</span> stored ? JSON.<span class="f">parse</span>(stored) : initialValue
+    } <span class="k">catch</span> { <span class="k">return</span> initialValue }
+  })
+  <span class="c">// ... useEffect untuk menyimpan otomatis</span>
+}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          [2:30–3:15] Untuk dapur vibe coding-nya, saya pakai React 18 dengan Vite,
+          React Router versi 6 pakai HashRouter, Tailwind CSS 3 untuk styling,
+          Chart.js untuk grafik, Lucide React untuk ikon, dan Open-Meteo API untuk cuaca tanpa API key.
+          AI tools yang saya pakai: Cursor dan Gemini.
+          Salah satu prompt kunci saya: minta dibuatkan custom hook useLocalStorage yang aman terhadap error parsing JSON,
+          otomatis menyimpan saat state berubah, menerima initialValue, dan memberi fallback kalau localStorage tidak tersedia.
+          Hasilnya ada di hooks.js.
+        </aside>
+      </section>
+
+      <!-- ================= SLIDE 4: TANTANGAN & DEBUGGING ================= -->
+      <section>
+        <div class="slide-pad">
+          <div class="slide-top">
+            <span class="slide-step"><span class="step-num">4</span> Tantangan & Debugging</span>
+            <span class="timing"><span class="dot">⏱</span>3:15 – 3:45</span>
+          </div>
+          <h2 class="slide-title">Tantangan & Debugging</h2>
+          <p class="slide-sub">Satu bug nyata: cuaca gagal dimuat untuk lokasi berupa nama tempat.</p>
+
+          <div class="dbg-grid">
+            <div class="dbg-card dbg-bug">
+              <span class="dbg-tag">🐞 Bug</span>
+              <h3 class="dbg-heading">Geocoding gagal untuk alamat lengkap</h3>
+              <p class="dbg-text">
+                Kartu cuaca error saat lokasi berisi nama venue, misalnya
+                <b>“Coworking Space Ruang Tengah, Surakarta”</b>.
+                Ternyata geocoding Open-Meteo butuh <b>nama kota</b>, bukan alamat lengkap —
+                request mengembalikan <code>results: []</code>.
+              </p>
+              <div class="dbg-code">
+<span class="c">// Sebelum — gagal untuk nama venue</span>
+<span class="k">const</span> place = <span class="k">await</span> <span class="f">geocode</span>(location)
+<span class="c">// → null → throw Error("Lokasi tidak ditemukan")</span>
+              </div>
+            </div>
+
+            <div class="dbg-card dbg-fix">
+              <span class="dbg-tag">✅ Perbaikan</span>
+              <h3 class="dbg-heading">Fallback ke nama kota + guard race condition</h3>
+              <p class="dbg-text">
+                Coba geocode alamat lengkap dulu, lalu fallback ke bagian setelah koma terakhir
+                (nama kota). Ditambah flag <code>ignore</code> di <code>useEffect</code> agar
+                hasil fetch lama tidak menimpa state saat lokasi berubah cepat.
+              </p>
+              <div class="dbg-code">
+<span class="k">const</span> city = location.<span class="f">split</span>(<span class="s">','</span>).<span class="f">pop</span>().<span class="f">trim</span>()
+<span class="k">const</span> place = (<span class="k">await</span> <span class="f">geocode</span>(location))
+  || (city && city !== location ? <span class="k">await</span> <span class="f">geocode</span>(city) : <span class="k">null</span>)
+<span class="k">if</span> (!place) <span class="k">throw new</span> <span class="f">Error</span>(<span class="s">`Lokasi "${location}" tidak ditemukan.`</span>)
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway">
+            <span>💡</span>
+            <span><b>Takeaway:</b> API publik sering butuh input yang lebih “bersih” — fallback bertingkat + guard di effect
+            membuat fitur tetap jalan meski data lokasi tidak seragam.</span>
+          </div>
+        </div>
+
+        <aside class="notes">
+          [3:15–3:45] Tantangan terbesar: cuaca gagal dimuat untuk lokasi yang berupa nama tempat,
+          misalnya “Coworking Space Ruang Tengah, Surakarta”.
+          Ternyata geocoding Open-Meteo butuh nama kota, bukan alamat lengkap.
+          Solusinya: coba geocode alamat lengkap dulu, kalau gagal fallback ke nama kota —
+          bagian setelah koma terakhir. Saya juga tambah flag ignore di useEffect untuk mencegah
+          race condition saat lokasi berubah cepat.
+        </aside>
+      </section>
+
+      <!-- ================= SLIDE 5: PENUTUP & NEXT STEP ================= -->
+      <section>
+        <div class="slide-pad">
+          <div class="slide-top">
+            <span class="slide-step"><span class="step-num">5</span> Penutup & Next Step</span>
+            <span class="timing"><span class="dot">⏱</span>3:45 – 4:15</span>
+          </div>
+          <h2 class="slide-title">Penutup & Next Step</h2>
+          <p class="slide-sub">Keterbatasan saat ini dan ide fitur lanjut.</p>
+
+          <div class="end-grid">
+            <div class="end-panel">
+              <h3>Keterbatasan</h3>
+              <div class="end-list">
+                <div class="end-item">
+                  <span class="end-num">1</span>
+                  <span>Data hanya tersimpan di <b>localStorage</b> — tidak sinkron antar perangkat atau browser.</span>
+                </div>
+                <div class="end-item">
+                  <span class="end-num">2</span>
+                  <span>Belum ada <b>autentikasi / multi-user</b> — semua orang yang membuka aplikasi melihat data yang sama.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="end-panel">
+              <h3>Ide Fitur Lanjut</h3>
+              <div class="end-list">
+                <div class="end-item green">
+                  <span class="end-num">1</span>
+                  <span>Sinkronisasi cloud dengan <b>Supabase / Firebase</b> agar data real-time antar anggota.</span>
+                </div>
+                <div class="end-item green">
+                  <span class="end-num">2</span>
+                  <span>Notifikasi <b>push / email pengingat</b> H-1 sebelum kegiatan dimulai.</span>
+                </div>
+                <div class="end-item amber">
+                  <span class="end-num">3</span>
+                  <span>Export kalender <b>.ics</b>, mode gelap, dan PWA offline.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="link-row">
+            <div class="link-box">
+              <span class="lk">🎥</span>
+              <div><small>Rekaman Demo</small>jam.dev/…</div>
+            </div>
+            <div class="link-box">
+              <span class="lk">🐙</span>
+              <div><small>Source Code</small>github.com/…/crewagenda</div>
+            </div>
+          </div>
+
+          <div class="closing">
+            <div>
+              <b>Semangat Menyelesaikan Proyek dan Rekamannya!</b>
+              <span>Terima kasih — sekarang giliran demo langsung di jam.dev.</span>
+            </div>
+            <span class="rocket">🚀</span>
+          </div>
+        </div>
+
+        <aside class="notes">
+          [3:45–4:15] Keterbatasan saat ini: data hanya tersimpan di localStorage sehingga tidak sinkron antar perangkat,
+          dan belum ada autentikasi multi-user.
+          Ide fitur lanjut: sinkronisasi cloud pakai Supabase atau Firebase, notifikasi push atau email pengingat,
+          export kalender .ics, dan mode gelap.
+          Link demo dan GitHub ada di slide. Semangat menyelesaikan proyek dan rekamannya!
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      hash: true,
+      slideNumber: 'c/t',
+      transition: 'slide',
+      backgroundTransition: 'fade',
+      controls: true,
+      progress: true,
+      center: false,
+      showNotes: false,
+    });
+  </script>
+</body>
+</html>
